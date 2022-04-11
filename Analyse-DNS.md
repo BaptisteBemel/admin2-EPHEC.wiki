@@ -20,10 +20,14 @@ Un logiciel DNS
 * C. Solution PowerDNS.
 
 ## Comparatif
-|   | Bind9 | Unbound  | PowerDNS |
+|Critères | Bind9 | PowerDNS  | Unbound |
 |---|---|---|---|
-| A  | Bind9  |  Gratuit & Opensource | 4,4MB |
-|  B |  Unbound |  Gratuit & Opensource | 1,8MB  |
-|   C|  PowerDNS | Gratuit & Opensource  | 2,1 MB|
+|Fonctionnalités| SOA/RESOLVEUR |  SOA/RESOLVEUR/DNSDIST | SOA/RESOLVEUR |
+|Popularité| Logiciel DNS le plus répandu |  Assez populaire | Assez populaire  |
+|Prix|  Gratuit | Gratuit  | Gratuit |
+|Sécurité| DNSSEC | DNSSEC | DNSSEC |
+|Documentation|  Documentation très fournie | Documentation très fournie | Documentation fournie |
+
+
 
 
