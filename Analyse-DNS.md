@@ -33,4 +33,13 @@ Pour notre projet, notre choix se portera sur Bind9. Il répond bien à nos dema
 
 L'avantage de BIND9, c'est que c'est le logiciel DNS le plus utilisé, ce qui rend sa documentation et ses réponses aux demandes d'aides beaucoup plus fournies que les autres alternatives. Etant encore en apprentissage, je risque d'être souvent confronté à la DOC et à des problèmes. C'est donc un avantage à ne pas négliger sans oublier qu'il répond parfaitement à nos besoins. 
 
+## Eléments de configuration
+- [ ] Identifier les différentes machines dont le nom doit être traduit ainsi que rechercher leurs adresses IP
+- [ ] Installation d'un serveur Bind
+- [ ] Création du fichier de zone pour la zone du NS
+- [ ] Communiquer la configuration pour la délégation à l'administrateur de la zone parente
+- [ ] Modification de bind.conf pour répondre que aux requêtes concernés et écouter que les ports udp/tcp 53
+- [ ] Sécuriser l'accès au serveur
+- [ ] Communication à l'hébergeur de la zone parent le record ressource du serveur NS
+
 
