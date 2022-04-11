@@ -20,10 +20,10 @@ Un logiciel DNS
 * C. Solution PowerDNS.
 
 ## Comparatif
-|   | Solution  | Prix par an  | Taille | Backup  | Particularités | Utilisation | Protocol utilisé | Source |
-|---|---|---|---|---| --- | --- | --- | --- |
-| A  | PostFix  |  Gratuit & Opensource | 4,4MB | Backup MX | Rapide, admin friendly, documentation en français | Mail Transfer Agent | SMTP : 25 & 587 | https://fr.wikipedia.org/wiki/Postfix http://www.postfix.org/start.html https://dade2.net/7-best-linux-mail-servers/ |
-|  B |  Exim |  Gratuit & Opensource | 1,8MB  | Backup MX  |  Flexibilité  | Mail Transfer Agent | SMTP 25 | https://dade2.net/7-best-linux-mail-servers/ https://www.exim.org/ |
-|   C|  Sendmail | Gratuit & Opensource  | 2,1 MB|  Backup MX   | Très critiqué pour sa lenteur, sa complexité et sa maintenance difficile | Mail Transfer Agent | SMTP 25 | https://dade2.net/7-best-linux-mail-servers/ https://fr.wikipedia.org/wiki/Sendmail |
+|   | Bind9 | Unbound  | PowerDNS |
+|---|---|---|---|
+| A  | Bind9  |  Gratuit & Opensource | 4,4MB |
+|  B |  Unbound |  Gratuit & Opensource | 1,8MB  |
+|   C|  PowerDNS | Gratuit & Opensource  | 2,1 MB|
 
 
