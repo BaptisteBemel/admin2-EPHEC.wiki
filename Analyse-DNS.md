@@ -13,8 +13,6 @@ Un logiciel DNS
 * PowerDNS: PowerDNS est un logiciel gratuit et OpenSource, Prend en charge IPv4 et IPv6, UDP / TCP, Peut répondre à la fois aux besoins petits et grands client et Grâce à l'utilisation de techniques de programmation intelligentes, PowerDNS offre des performances de résolution de domaine très élevées.
 * Dnsmasq : Dnsmasq est un logiciel qui permet de faire du DNS et DHCP sur les petits réseaux, fournit un support IPv6 complet, Il est conçu pour être léger et avoir un faible encombrement et posséde DNSSEC.
 
-# Identification et comparaison des solutions possibles
-## Descriptif des solutions possibles
 * A. Solution Bind9.
 * B. Solution Unbound.
 * C. Solution PowerDNS.
