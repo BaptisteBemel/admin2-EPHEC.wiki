@@ -4,7 +4,7 @@ Pour implémenter les services internes seront nécessaires:
 * Un SOA
 * Un serveur WEB interne
 * Une base de données
-#Comparatif des solutions
+# Comparatif des solutions
 Pour la base de données, les principaux choix étaient MySQL, PostgreSQL et MariaDB. Etant donné la simplicité de la base de données nécessaire, notre choix s'est tourné vers MySQL qui est une solution gratuite, open-source, rapide, simple d'utilisation et avec une grande communauté.
 # Technologies choisies
 Les solutions choisies pour les serveurs DNS et WEB sont identiques à celles choisies dans le cadre de l'implémentation du serveur DNS externe et du serveur WEB externe. Cela pour garder une homogénéité au sein du système. 
