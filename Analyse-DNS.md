@@ -36,4 +36,7 @@ L'avantage de BIND9, c'est que c'est le logiciel DNS le plus utilisé, ce qui re
 - [ ] Sécuriser l'accès au serveur
 - [ ] Communication à l'hébergeur de la zone parent le record ressource du serveur NS
 
+# Références
+* https://stackshare.io/stackups/bind9-vs-powerdns
+* https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
 
