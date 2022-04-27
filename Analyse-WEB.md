@@ -23,7 +23,6 @@ La plus grande différence entre Apache et nginx repose sur le design architectu
 |Prix| Gratuit | Gratuit|
 |Documentation| Documentation très fournie | Documentation fournie |
 
-Source: (https://kinsta.com/fr/blog/nginx-vs-apache/)(https://serverguy.com/comparison/apache-vs-nginx/)
 
 ## Solution choisie
 La solution pour laquelle nous avons optée sera la solution Nginx. Nginx est réputé pour ses performances et sa faible consommation mémoire. Cela vient de son architecture : au lieu de dédier un processus ou un thread pour traiter chaque requête, il utilise un modèle événementiel. Cela lui permet notamment de tenir un grand nombre de connexions simultanées sans voir sa consommation mémoire s'envoler, des sites populaire comme github, wordpress l'ont choisi pour cette raison. Il est aussi l'un des serveurs web les plus populaire, qui permet de gérer un site web sécurisé sans trop de problèmes.
@@ -39,3 +38,8 @@ La solution pour laquelle nous avons optée sera la solution Nginx. Nginx est r�
 - [ ] mettre/changer mot de passe
 - [ ] enlever l'accès anonyme
 - [ ] enlever l'accès root depuis d'autre utilisateur
+
+# Références
+* https://kinsta.com/fr/blog/nginx-vs-apache/)(https://serverguy.com/comparison/apache-vs-nginx/
+* https://www.ibm.com/docs/fr/rational-build-forge/7.1.3?topic=components-apache-http-server-installation-configuration
+* https://blog.lws-hosting.com/creation-de-sites-web/installer-et-configurer-serveur-apache
