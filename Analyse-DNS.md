@@ -41,3 +41,4 @@ L'avantage de BIND9, c'est que c'est le logiciel DNS le plus utilisé, ce qui re
 * https://computingforgeeks.com/bind-vs-dnsmasq-vs-powerdns-vs-unbound/
 * https://www.gdm-pixel.fr/tutoriel/configurer-son-dns/
 * https://korben.info/installer-serveur-dns-unbound.html
+* https://doc.ubuntu-fr.org/bind9#:~:text=Le%20serveur%20BIND9%20est%20configur%C3%A9,conf.
