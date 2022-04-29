@@ -1,10 +1,8 @@
 # Besoins techniques
 L'entreprise WoodyToys voudrait que ses postes puissent accéder au site web internes et à leurs sites web en lignes. Pour ce faire nous allons devoir mettre en place un serveur DNS externe (SOA) qui ai autorité sur le sous-domaine de mes-b du domaine ephec-ti.be
-
 Pour ce faire, il faut :
 
-Un serveur disposant d'une connection à internet,
-Un logiciel DNS
+Un serveur disposant d'une connection à internet, un logiciel DNS.
 
 # Identification et comparaison des solutions possibles
 ## Descriptif des solutions possibles
