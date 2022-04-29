@@ -1,5 +1,6 @@
 # Besoins techniques
-L'entreprise WoodyToys voudrait que ses postes puissent accéder au site web internes et à leurs sites web en lignes. Pour ce faire nous allons devoir mettre en place un serveur DNS externe (SOA) qui ai autorité sur le sous-domaine de mes-b du domaine ephec-ti.be
+
+L'entreprise WoodyToys a pour objectif d'avoir un site web interne et des sites web en lignes accessibles par leur postes. La mise en place d'un serveur DNS externe (SOA) autoritaire sur le sous domaine mes-b du domaine ephec-ti.be.
 
 Pour ce faire, il faut :
 
@@ -8,7 +9,7 @@ Un serveur disposant d'une connection à internet, un logiciel DNS.
 # Identification et comparaison des solutions possibles
 ## Descriptif des solutions possibles
 * BIND9 : Bind9 est un logiciel libre et Opensource. Possède comme options le DNSSEC, prend en charge IPV6 et permet de limiter le taux de réponse (RLL) et enfin.
-* Unbound : Unbound est un logiciel de résolution DNS gratuit et Open Source, Possède comme option le DNS-over-TLS, multiplateforme fonctionne aussi bien sur Windows que Linux et ne peut être utilisé que comme serveur de noms récursif.
+* Unbound : Unbound est un logiciel de résolution DNS gratuit et Open Source, possède comme option le DNS-over-TLS, multiplateforme fonctionne aussi bien sur Windows que Linux et ne peut être utilisé que comme serveur de noms récursif.
 * PowerDNS: PowerDNS est un logiciel gratuit et OpenSource, Prend en charge IPv4 et IPv6, UDP / TCP, Peut répondre à la fois aux besoins petits et grands client et Grâce à l'utilisation de techniques de programmation intelligentes, PowerDNS offre des performances de résolution de domaine très élevées.
 
 ## Comparatif
