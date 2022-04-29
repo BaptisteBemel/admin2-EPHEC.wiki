@@ -1,19 +1,26 @@
 # Besoins techniques
 
 Le client "WoodyToys" souhaite avoir un site web vitrine avec l'adresse "www.woodytoys.be". Il demande également un second site connecté a une base de donnée pour ces revendeur, ce site sera accessible par le nom de domaine "b2b.woodytoys.be". Pour répondre à ce besoin, nous avons besoin des éléments suivants :
-* Un serveur ayant une connection à internet et accessible publiquement depuis internet.
-* Un logiciel web permettant de contenir au moins 2 sites web.
-* Un logiciel permettant la gestion de bases de données.
-* Un logiciel permettant la gestion des api.
-* Une indication sur internet pour trouver l'adresse des sites (DNS).
+* 1 serveur web hébergeant deux sites web (site vitrine + site de ventes).
+* Une base de données pour le site de ventes.
+
 
 # Identification et comparaison des solutions possibles
 
-* Apache : Le logiciel libre Apache HTTP Server est un serveur HTTP créé et maintenu au sein de la fondation Apache, Appache est conçu pour prendre en charge plusieurs modules lui donnant des fonctionnalités en plus: interprétation de langage , serveur proxy, configuration de serveur.
-* Ngnix : NGINX Open Source ou NGINX est un logiciel libre de serveur Web ainsi qu'un proxy inverse.
+* Apache : Apache est un logiciel de serveur web gratuit et open-source qui alimente environ 46% des sites web à travers le monde. Le nom officiel est Serveur Apache HTTP et il est maintenu et développé par Apache Software Foundation.
+* Nginx : Nginx, prononcé comme « engine-ex », est un serveur web open-source qui, depuis son succès initial en tant que serveur web, est maintenant aussi utilisé comme reverse proxy, cache HTTP, et load balancer.
 
 ## Comparatif
-La plus grande différence entre Apache et nginx repose sur le design architectural. Ils se discernent par leurs moyen de traiter les connexions, des données sur le trafic et de répondre aux différentes conditions des serveurs. Apache propose une a approche basée sur les processus tandis que nginx opte plus sur une approche basée sur les évènements. Contrairement à Apache, Nginx est moins gourmand en consommation de mémoire et le fait qu'il travaille en asynchrone permet de traiter plus de requêtes à la seconde, même si Nginx n’a pas de système de configuration comme Apache donc, bien qu’il soit beaucoup plus efficace et rapide, ce dernier est moins modulable.
+### Apache avantages : 
+* NGINX ne supporte pas le .htaccess. Toutefois, avec Apache, vous pouvez contrôler l’aspect de votre site librement.
+* Les utilisateurs qui n’ont pas d’autorisation privilégiée, ne sont évidemment pas autorisés à éditer la configuration principale.
+* À l’aide des fichiers .htaccess, vous pouvez remplacer les paramètres du système pour chaque répertoire.
+* Dans un environnement d’hébergement web partagé, Apache est mieux grâce à sa configuration .htaccess.
+* NGINX à certains modules de base assez importants, toutefois certaines options sont très limitées. Au cas où certaines limitations ou des modules supplémentaires sont requis, utilisez Apache à la place.
+
+### NGINX avantages : 
+NGINX opère mieux lorsqu’il s’agit de prendre en main des contenus et fichiers statiques à partir d’un répertoire spécifique. En plus, les processus de serveur en amont ne sont pas bloqués en raison des lourdes requêtes de contenus statiques, car NGINX peut les traiter simultanément. Cela améliore largement la performance globale des serveurs. Fait pour les sites à fort trafic. Si nous parlons de la vitesse et du nombre de clients qui peuvent être servis, NGINX fera toujours de l’ombre à Apache.
+
 
 |Critères | Apache | Nginx  |
 |---|---|---|
@@ -25,21 +32,20 @@ La plus grande différence entre Apache et nginx repose sur le design architectu
 
 
 ## Solution choisie
-La solution pour laquelle nous avons optée sera la solution Nginx. Nginx est réputé pour ses performances et sa faible consommation mémoire. Cela vient de son architecture : au lieu de dédier un processus ou un thread pour traiter chaque requête, il utilise un modèle événementiel. Cela lui permet notamment de tenir un grand nombre de connexions simultanées sans voir sa consommation mémoire s'envoler, des sites populaire comme github, wordpress l'ont choisi pour cette raison. Il est aussi l'un des serveurs web les plus populaire, qui permet de gérer un site web sécurisé sans trop de problèmes.
+Nous nous sommes tournés vers la solution Apache. Pour plusieurs raisons, sa documentation est très complète (même si celle de nginx n'est pas à plaindre), sa facilité d'utilisation (les modules sont bien plus facile sur apache qu'avec nginx), Apache gère les contenu dynamique et statique, là où nginx utilise un processus externe (exemple php-fpm) pour le contenu dynamique. Apache supporte entièrement Windows. L'avantage de nginx concernant sa performance pour les sites à gros trafic ne nous concerne pas étant donné le potentiel trafic ciblé.
 
 
 # Eléments de configuration
-- [ ] installer ubuntu et nginx
-- [ ] créer un fichier pour chaque site dans /etc/nginx/html
-- [ ] copier les fichiers html / css / ... dans le fichier du site
-- [ ] copier le fichier nginx.conf dans le fichier /etc/nginx/nginx.conf
-- [ ] Mise en place du service php
-- [ ] installer et configurer le serveur MySQL
-- [ ] mettre/changer mot de passe
-- [ ] enlever l'accès anonyme
-- [ ] enlever l'accès root depuis d'autre utilisateur
+- [ ] installer Apache2
+- [ ] Configuration d'Apache2 
+- [ ] Mise en place d'https
+- [ ] Configuration déployée dur container Docker
+- [ ] Liaison avec la base de données
 
 # Références
 * https://kinsta.com/fr/blog/nginx-vs-apache/)(https://serverguy.com/comparison/apache-vs-nginx/
 * https://www.ibm.com/docs/fr/rational-build-forge/7.1.3?topic=components-apache-http-server-installation-configuration
 * https://blog.lws-hosting.com/creation-de-sites-web/installer-et-configurer-serveur-apache
+* https://kinsta.com/fr/base-de-connaissances/qu-est-ce-que-nginx/
+* https://www.hostinger.fr/tutoriels/quest-ce-quapache-serveur-web-apache/
+* https://www.tophebergeur.com/blog/comparatif-apache-vs-nginx/
