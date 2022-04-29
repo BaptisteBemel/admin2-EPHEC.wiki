@@ -21,6 +21,7 @@ Un logiciel DNS
 |Prix|  Gratuit | Gratuit  | Gratuit |
 |Sécurité| DNSSEC | DNSSEC | DNSSEC |
 |Documentation|  Documentation très fournie | Documentation très fournie | Documentation fournie |
+|Plateforme|  Multiplateforme | LINUX | LINUX |
 
 ## Notre choix
 Pour notre projet, notre choix se portera sur Bind9. Il répond bien à nos demandes et propose de nombreuses fonctionnalités pour le DNS.
