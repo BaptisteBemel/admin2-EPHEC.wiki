@@ -174,11 +174,15 @@ Afin de sécuriser les formulaires, nous devons directement nous rendre dans le 
   - Il faut se connecter au container de la DB.
   - Modifier le user root afin de n'autoriser qu'une connexion en localhost, cela permettra de refuser tout autre connexion par exemple, celle depuis le container nginx, `ALTER USER 'root'@'localhost' IDENTIFIED BY 'mysqlb2b'`.
 
+---
+
 ### Permissions des fichiers
   - Se rendre dans le container docker.
   - Changer le propriétaire root des dossiers et fichiers `/var/www` par **web** (il faut avoir créer le user web) : `sudo adduser web` et `sudo passwd web`et ensuite exécuter cette commande `chown -R web:web /var/www/`.
   - Faire la même chose pour les dossiers et fichiers `/etc/nginx`.
   - Réduire les permissions accordées avec `chmod -R 555 web /var/www` pour n'autoriser que la lecture et l'exécution.
+
+---
 
 ### Sources 
 - https://www.tutos.eu/8516
