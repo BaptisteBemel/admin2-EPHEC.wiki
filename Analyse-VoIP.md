@@ -1,7 +1,7 @@
 
 # Besoins techniques
 Il faut établir un adressage pour le service VOIP ce qui signifie que tout les téléhpones IP de l'entreprise devront avoir leur propre adresse.
-Premièrement, les clients pourront contacter le bureau de la secrétaire à l'adresse contact@woodytoys.be. Il faut donc que le service soit accesible via internet. En 2 ème lieu, les employés doivent être capable de communiquer au sein même de l'entreprise en utilisant ce service tant sur place que en déplacement. Il est possible de voir cette organisation de la façon suivante:
+Premièrement, les clients pourront contacter le bureau de la secrétaire à l'adresse contact@woodytoys.be. Il faut donc que le service soit accesible via internet. En 2ème lieu, les employés doivent être capable de communiquer au sein même de l'entreprise en utilisant ce service tant sur place que en déplacement. Il est possible de voir cette organisation de la façon suivante:
 
 * Les ouvriers disposent d'un poste téléphonie IP afin de communiquer avec les autres départements.
 * La secrétaire est capable de contacter n'importe qui via un soft phone sur son ordinateur.
