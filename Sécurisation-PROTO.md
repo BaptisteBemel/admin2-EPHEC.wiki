@@ -150,8 +150,40 @@ La configuration peut être modifiée afin de correspondre avec les autres servi
 
 ---
 
+### Sécurisation des formulaires
+
+Afin de sécuriser les formulaires, nous devons directement nous rendre dans le code source.
+  - Se rendre dans le container `nginxeliott` avec la commande `docker exec -ti nginxeliott /bin/bash`
+  - Se rendre dans le code source du site b2b `/var/www/b2b` et ouvrir le fichier `index.php`
+  - L'idée est de rajouter `htmlentities()` devant chaque variable PHP faisant référence à un input (exemple : `htmlentities($POST["article"])`). Cela permet d'éviter les **failles XSS**.
+
+```php
+<?php
+        $article = htmlentities($_POST["article"]);
+        $description =htmlentities($_POST["description"]);
+        $prix =htmlentities($_POST["prix"]);
+        $prix_float =htmlentities(floatval($prix));
+```
+
+  - Utilisation de `$mysqli->real_escape_string()` devant les variables faisant référence à un input afin de nous protéger des injections SQL. Cette query protège les caractères spéciaux d'une chaîne pour l'utiliser dans une requête SQL, en prenant en compte le jeu de caractères courant de la connexion.
+
+--- 
+
+### Permissions d'accès à la base de données pour le site b2b
+  - La connexion en tant que root à la db depuis le container nginx doit être refusée mais autorisé l'utilisateur `admin`.
+  - Il faut se connecter au container de la DB.
+  - Modifier le user root afin de n'autoriser qu'une connexion en localhost, cela permettra de refuser tout autre connexion par exemple, celle depuis le container nginx, `ALTER USER 'root'@'localhost' IDENTIFIED BY 'mysqlb2b'`.
+
+### Permissions des fichiers
+  - Se rendre dans le container docker.
+  - Changer le propriétaire root des dossiers et fichiers `/var/www` par **web** (il faut avoir créer le user web) : `sudo adduser web` et `sudo passwd web`et ensuite exécuter cette commande `chown -R web:web /var/www/`.
+  - Faire la même chose pour les dossiers et fichiers `/etc/nginx`.
+  - Réduire les permissions accordées avec `chmod -R 555 web /var/www` pour n'autoriser que la lecture et l'exécution.
+
 ### Sources 
 - https://www.tutos.eu/8516
 - https://doc.ubuntu-fr.org/ufw
-
+- https://www.imperva.com/learn/ddos/ddos-mitigation-services/
+- https://www.php.net/manual/fr/mysqli.real-escape-string.php
+- https://borntocode.fr/linux-maitriser-les-permissions/
 
