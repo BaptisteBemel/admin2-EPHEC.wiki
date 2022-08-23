@@ -66,7 +66,7 @@ Création d'une table dans la base de données b2b :
 On va insérer des données dans la table b2bboutique  
 8. `INSERT INTO b2bboutique (ARTICLE, DESCRIPTION, PRIX) values ("La guerre des clans", "Retour a l'état sauvage", 12.99);`  
 9. `INSERT INTO b2bboutique (ARTICLE, DESCRIPTION, PRIX) values ("Jouet de guerre en bois", "Elaborer un champ de guerre avec ces magnifiques petits soldats en bois", 45.99);`  
-10. `INSERT INTO b2bboutique (ARTICLE, DESCRIPTION, PRIX) values ("Schtroumpf", "Peluche rouge et blanche représentant le chef de la tribu des schtroumpf", 10.99);`  
+10. `INSERT INTO b2bboutique (ARTICLE, DESCRIPTION, PRIX) values ("Schtroumpf", "Peluche rouge et blanche représentant le chef de la tribu des schtroumpfs", 10.99);`  
 
 Connexion avec utilisateur souhaité :  
 `mysql -u [nom de l'utilisateur] -p; `
