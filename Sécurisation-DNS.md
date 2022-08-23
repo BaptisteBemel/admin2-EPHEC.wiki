@@ -97,6 +97,16 @@ dig DNSKEY mes-b2.ephec-ti.be +multiline
 dig DNSKEY mes-b2.ephec-ti.be +noadditional +dnssec +multiline
 ```
 
+### Désactiver le transfert de zone
+Cette précaution de sécurité permet d'éviter un quelconque envoi des fichiers de zones à un autre serveur.  
+- _Pour ce faire :_    
+On ajoute la commande `allow-transfer { none; }` dans le fichier `named.conf.options`. Cette commande disable le transfert de fichiers de zone.
+
+### Cacher la version de BIND installée sur le serveur
+Cette précaution de sécurité permet d'entraver les recherches de failles sur le serveur.  
+- _Pour ce faire :_   
+On ajoute `version "unknown"`; dans le fichier `named.conf.options` ce qui va camoufler la version de Bind installée sur le serveur.
+
 ### Architecture DNS sécurisée 
 Une forme de sécurité pour le service DNS est d'implémenter une architecture sécurisée. En voici un exemple :  
 
