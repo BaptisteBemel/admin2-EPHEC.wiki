@@ -105,7 +105,12 @@ On ajoute la commande `allow-transfer { none; }` dans le fichier `named.conf.opt
 ### Cacher la version de BIND installée sur le serveur
 Cette précaution de sécurité permet d'entraver les recherches de failles sur le serveur.  
 - _Pour ce faire :_   
-On ajoute `version "unknown"`; dans le fichier `named.conf.options` ce qui va camoufler la version de Bind installée sur le serveur.
+On ajoute `version "unknown"`; dans le fichier `named.conf.options` ce qui va camoufler la version de Bind installée sur le serveur. 
+
+```
+dig +short @mes-b2.ephec-ti.be version.bind txt chaos
+Output : 'unknown'
+```
 
 ### Architecture DNS sécurisée 
 Une forme de sécurité pour le service DNS est d'implémenter une architecture sécurisée. En voici un exemple :  
