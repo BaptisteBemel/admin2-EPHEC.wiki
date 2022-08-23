@@ -51,8 +51,8 @@ dnssec-validation auto;
 La deuxième étape consiste à générer des clés **`KSK (Key Signing Key)`** et **`ZSK (Zone Signing Key)`** dans bind.  
  - _Source configuration keys : [ref](https://www.geeksforgeeks.org/dnssec-keygen-command-in-linux-with-examples/#:~:text=dnssec%2Dkeygen%20command%20is%20used,authentication%20for%20the%20DNS%20data.)._
 ```
-dnssec-keygen -a RSASHA256 -b 2048 -f KSK l1-2.ephec-ti.be
-dnssec-keygen -a RSASHA256 -b 1024 l1-2.ephec-ti.be
+dnssec-keygen -a RSASHA256 -b 2048 -f KSK mes-b2.ephec-ti.be
+dnssec-keygen -a RSASHA256 -b 1024 mes-b2.ephec-ti.be
 ```
 
 Pour plus d'information concernant les clés KSK : [https://csrc.nist.gov/glossary/term/key_signing_key](https://csrc.nist.gov/glossary/term/key_signing_key) et les clés ZSK : [https://csrc.nist.gov/glossary/term/zone_signing_key](https://csrc.nist.gov/glossary/term/zone_signing_key).
@@ -61,15 +61,15 @@ La prochaine étape consiste à indiquer au fichier de zone quelles sont les cl�
 Pour ce faire nous devons rajouter ces deux lignes de code à la fin de la configuration : 
 
 ```
-$INCLUDE "l1-2.ephec-ti.be.ksk.key"
-$INCLUDE "l1-2.ephec-ti.be.zsk.key"
+$INCLUDE "mes-b2.ephec-ti.be.ksk.key"
+$INCLUDE "mes-b2.ephec-ti.be.zsk.key"
 ```
 
 La prochaine étape consiste à signer la zone : pour ce faire nous devons utiliser la commande **`dnssec-signzone`**.
 - _Source configuration signature : [ref](https://www.bortzmeyer.org/4033.html)._
 
 ```
-dnssec-signzone -o l1-2.ephec-ti.be -N INCREMENT -t -k l1-2.ephec-ti.be.ksk.key l1-2.ephec-ti.be l1-2.ephec-ti.be.zsk.key
+dnssec-signzone -o mes-b2.ephec-ti.be -N INCREMENT -t -k mes-b2.ephec-ti.be.ksk.key mes-b2.ephec-ti.be mes-b2.ephec-ti.be.zsk.key
 ```
 
 La commande va générer un fichier signé du fichier de zone. Il faut donc le référer à la place de l'ancien dans le fichier de configuration bind :
@@ -79,9 +79,9 @@ vi named.conf.local
 ```
 
 ```
-zone "l1-2.ephec-ti.be" IN {
+zone "mes-b2.ephec-ti.be" IN {
    type master;
-   file "l1-2.ephec-ti.be.signed";
+   file "mes-b2.ephec-ti.be.signed";
 }
 ```
 
