@@ -61,33 +61,40 @@ La prochaine étape consiste à indiquer au fichier de zone quelles sont les cl�
 Pour ce faire nous devons rajouter ces deux lignes de code à la fin de la configuration : 
 
 ```
-$INCLUDE "mes-b2.ephec-ti.be.ksk.key"
-$INCLUDE "mes-b2.ephec-ti.be.zsk.key"
+$INCLUDE /etc/bind/Kmes-b2.ephec-ti.be.+008+27420.key
+$INCLUDE /etc/bind/Kmes-b2.ephec-ti.be.+008+06685.key
+$INCLUDE /etc/bind/db.mes-b2.signed
 ```
 
 La prochaine étape consiste à signer la zone : pour ce faire nous devons utiliser la commande **`dnssec-signzone`**.
 - _Source configuration signature : [ref](https://www.bortzmeyer.org/4033.html)._
 
 ```
-dnssec-signzone -o mes-b2.ephec-ti.be -N INCREMENT -t -k mes-b2.ephec-ti.be.ksk.key mes-b2.ephec-ti.be mes-b2.ephec-ti.be.zsk.key
+dnssec-signzone -o mes-b2.ephec-ti.be -N INCREMENT -t -k <KSK.key> db.mes-b2 <ZSK.key>
 ```
 
 La commande va générer un fichier signé du fichier de zone. Il faut donc le référer à la place de l'ancien dans le fichier de configuration bind :
 
 ```
-vi named.conf.local
+nano named.conf.local
 ```
 
 ```
 zone "mes-b2.ephec-ti.be" IN {
    type master;
-   file "mes-b2.ephec-ti.be.signed";
+   file "db.mes-b2.signed";
 }
 ```
 
 Lorsque toutes ces modifications ont été effectuées, il suffit de redémarrer le container qui va redémarrer le service DNS. 
 ```
 docker restart container
+```
+
+Afin de vérifier que le DNSSEC soit bien implémenté :
+```
+dig DNSKEY mes-b2.ephec-ti.be +multiline
+dig DNSKEY mes-b2.ephec-ti.be +noadditional +dnssec +multiline
 ```
 
 ### Architecture DNS sécurisée 
