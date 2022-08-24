@@ -1,5 +1,5 @@
 # Service DNS
-* Analyse
+* [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-DNS)
 * Configuration
 * Documentation
 * Sécurité
