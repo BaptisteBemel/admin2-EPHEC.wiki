@@ -1,30 +1,30 @@
 # Service DNS
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-DNS)
-* Configuration
-* Documentation
-* Sécurité
+* [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-DNS)
+* [Documentation](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Documentation-DNS)
+* [Sécurité](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/S%C3%A9curisation-DNS)
 # Service WEB
-* Analyse
-* Configuration
+* [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-WEB)
+* [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-WEB)
 * Documentation
 * Sécurité
 # Services internes
-* Analyse
-* Configuration
-* Documentation
+* [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-Services-Internes)
+* [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-Intranet)
+* [Documentation](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Documentation-Services-Internes)
 * Sécurité
 # Service mail
-* Analyse
-* Configuration
+* [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-MAIL)
+* [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-MAIL)
 * Documentation
 * Sécurité
 # Service VoIP
-* Analyse
+* [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-VoIP)
 * Configuration
 * Documentation
 * Sécurité
 # Prototype
-* Analyse
+* [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-Prototype)
 * Configuration
 * Documentation
-* Sécurité
+* [Sécurité](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/S%C3%A9curisation-PROTO)
