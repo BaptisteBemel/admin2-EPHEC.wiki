@@ -150,14 +150,48 @@ Le SOA (Start Of Authority) interne est un serveur qui fait autorité sur la zon
 Les fichiers de configurations sont similaires à ceux du service dns / BIND9, nous retrouvons un named.conf, un named.conf.local, named.conf.default-zones et named.conf.options.
 Le code source de la zone `db.intra` se trouve [**ici**](https://github.com/BaptisteBemel/admin2-EPHEC/blob/main/services_internes/SOA%20Interne/zones/db.intra).
 
-## Maintenance
-
-### Modification du service DNS 
-
-### Mise à jour
-
 ## Troubleshooting
+Différentes commandes permettent de faire du troubleshooting pour les services internes :
+
+* **`dig`** permet de faire une requête à un résolveur DNS afin de vérifier qu'il répond.
+* **`nmap`** permet de vérifier quels ports sont ouverts.
+
+* **`ipconfig`** permet de : 
+  * Vérifier que le client dispose d’une adresse IP, d’un masque de sous-réseau et d’une passerelle par défaut valides pour le réseau auquel il est attaché et utilisé.
+  * Vérifier les serveurs DNS répertoriés dans la sortie et vérifier que les adresses IP répertoriées sont correctes.
+
+* **`ping`** permet de vérifier que le client peut contacter un serveur DNS en exécutant une commande ping sur le serveur DNS préféré par son adresse IP.
+* **`nslookup`** permet de vérifier si le serveur peut répondre aux clients DNS.
+* **`curl`** permet d'aller rechercher l'HTML d'un site en fonction de l'IP ou de son URL.
+* **`named-checkzone`** permet de vérifier que le fichier de zone est bien configuré. La commande renvoie OK si la configuration n'a rencontrée aucun problème. 
+* **`named-checkzone [nom de zone] [nom du fichier de zone]`**.
+* Vérifier les logs dans les fichiers **`queries.log`**, **`config.log`**, **`global.log`**, et enfin **`securite.log`**.
+
+---
+
+### Vérification de la syntaxe au niveau des fichiers de configuration
+Une première vérification peut être faite afin de vérifier la bonne syntaxe des fichiers de zones et qu'il soit bien rédigé.
+```
+named-checkzone [nom de zone] [nom du fichier de zone]
+```
+Une deuxième vérification peut être effectuée afin de vérifier la bonne syntaxe des fichiers de configuration et qu'il soit bien rédigé.
+```
+named-checkconf nomDuFichierDeConfiguration
+```
+Si aucune erreur est détectée, aucun output ne sera envoyé.
+
+### Consultation des logs
+La consultation se fait via le fichier se situant `var/log/syslog`.
+
+---
 
 ## Erreurs fréquentes
+* Le UFW (firewall) pourrait bloquer le port 53 du DNS -> ne pas oublier d'exécuter cette commande `sudo ufw allow 53`.
+* La mauvaise configuration des fichiers mène à un dysfonctionnement du service.
 
 ## Sources
+- https://fr.wikipedia.org/wiki/BIND
+- https://thekelleys.org.uk/dnsmasq/doc.html
+- https://alternativeto.net/software/dnsmasq/about/
+- https://www.commentcamarche.net/contents/533-les-rfc
+- https://www.installerunserveur.com/configuration-bind9
