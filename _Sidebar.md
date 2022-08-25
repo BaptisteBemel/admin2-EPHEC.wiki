@@ -12,7 +12,7 @@
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-Services-Internes)
 * [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-Intranet)
 * [Documentation](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Documentation-Services-Internes)
-* Sécurité
+* [Sécurité](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/S%C3%A9curisation-Services-Internes)
 # Service mail
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-MAIL)
 * [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-MAIL)
