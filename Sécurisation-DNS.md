@@ -36,7 +36,7 @@ L'objectif de cette attaque est de rediriger des internautes (à leur insu) vers
 
 **Configuration : plus d'info : [ref](https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/)**.
 
-La première étape consiste à modifier le fichier de configuration **`named.conf`** afin d'activer le service DNSSEC. Pour ce faire il faut y ajouter les lignes suivantes dans ce même fichier.  
+La première étape consiste à modifier le fichier de configuration **`named.conf.options`** afin d'activer le service DNSSEC. Pour ce faire il faut y ajouter les lignes suivantes dans ce même fichier.  
 - _Source configuration named.conf : [ref](https://blog.apnic.net/2019/05/23/how-to-deploying-dnssec-with-bind-and-ubuntu-server/)._
 
 ```
