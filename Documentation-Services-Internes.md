@@ -129,8 +129,12 @@ RUN apt-get install -y mutt dnsutils iputils-ping net-tools nano smbclient cifs-
 
 RUN mkdir -p /mnt/sambaFolder/commerciaux
 RUN mkdir -p /mnt/sambaFolder/commun
+
+# RUN mount -t cifs //samba/home -o username=commerciauxUser1,password=commerciauxPassword /home/usr
+# RUN mount -t cifs //samba/commerciaux -o username=commerciauxUser1,password=commerciauxPassword /mnt/sambaFolder/commerciaux
+# RUN mount -t cifs //samba/commun /mnt/sambaFolder/commun
 ```
-Les `postes utilisateur` représentent les employés par département afin de faciliter la communication et le transfert de fichiers entre ceux-ci. L'exemple ci-dessus montre le le code source du dockerfile pour les commerciaux mais il existe également un poste direction et secrétariat.
+Les `postes utilisateur` représentent les employés par département afin de faciliter la communication et le transfert de fichiers entre ceux-ci. L'exemple ci-dessus montre le le code source du dockerfile pour les commerciaux mais il existe également un poste direction et secrétariat. Les lignes en commentaires ci-dessu ne peuvent pas être exécutées en Dockerfile mais uniquement en ligne de commandes (cela doit être fait pour autant !).
 
 * **`Résolveur récursif`** : [**fichier source**](https://github.com/BaptisteBemel/admin2-EPHEC/tree/main/services_internes/Resolveur).   
 Un résolveur récursif est un serveur DNS qui répond à la requête et recherche le serveur de noms faisant autorité ou un cache de DNS contenant le résultat de la requête. Les fichiers de configurations sont similaires à ceux du service dns / BIND9, nous retrouvons un named.conf, un named.conf.local et named.conf.local.
