@@ -16,7 +16,7 @@
 # Service mail
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-MAIL)
 * [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-MAIL)
-* Documentation
+* [Documentation](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Documentation-Mail)
 * Sécurité
 # Service VoIP
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-VoIP)
