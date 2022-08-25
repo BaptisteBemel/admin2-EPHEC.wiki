@@ -1,5 +1,6 @@
 # Arborescence des fichiers
-[insérer tree]
+![arbo](https://user-images.githubusercontent.com/63234160/186619044-77816e76-d97e-4e2c-85fb-c5c58181d1ca.PNG)
+
 # Maitenance
 ##  Mise à jour du logiciel:
 
