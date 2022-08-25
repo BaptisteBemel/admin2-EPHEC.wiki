@@ -32,6 +32,11 @@ Configuration du certificat HTTPS pour les site www.mes-b2.ephec-ti.be et b2b.me
 
 Ensuite, il faut que le serveur écoute sur le port 443 et plus le port 80.
 
+````
+ufw deny 80
+ufw allow 443
+````
+
 La seconde sécurité à mettre en place est la sécurisation des entrées sur le site b2b.mes-b2.ephec-ti.be.
 
 Pour cela, les entrées sont protégées par la fonction php: `mysqli_real_escape_string()`
