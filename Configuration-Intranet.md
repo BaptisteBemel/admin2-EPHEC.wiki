@@ -267,6 +267,8 @@ Chaque groupe a une configuration additionnelle spécifique.
     writeable = yes
 ```
 
+Après avoir modifié smb.conf, il faut exécuter la commande: `testparm` pour vérifier la configuration.
+
 # Installation avec docker-compose
 Pour ce service, nous avons utilisé docker-compose afin de configurer tous les serveurs du services internes d'une traite. De plus, docker-compose permet la configuration de réseau, ce qui est nécessaire pour l'adressage réseau des adresses IP privées du réseau interne.
 
