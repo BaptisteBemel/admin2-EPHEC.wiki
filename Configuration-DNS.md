@@ -13,20 +13,23 @@
 
 named.conf: Reprends tous les fichiers de configuration
 
-`include "/etc/bind/named.conf.options";
+```include "/etc/bind/named.conf.options";
 include "/etc/bind/named.conf.local";
-include "/etc/bind/named.conf.default-zones";`
+include "/etc/bind/named.conf.default-zones";
+````
 
 named.conf.local: Localise le fichier de zone pour la zone "mes-b2.ephec-ti.be"
 
-`zone "mes-b2.ephec-ti.be" {
+```zone "mes-b2.ephec-ti.be" {
     type master;
     file "/etc/bind/zones/db.mes-b2";
-};`
+};
+```
 
 named.conf.options: Configure les options du serveur. Ici, le SOA interne n'autorise les requêtes que en provenance du réseau interne.
 
-`options {
+```
+options {
         directory "/var/cache/bind";
         auth-nxdomain no;
 
@@ -42,11 +45,13 @@ named.conf.options: Configure les options du serveur. Ici, le SOA interne n'auto
         allow-update {
                 none;
         };
-};`
+};
+```
 
 named.conf.default-zones: Fichiers définissant les zone défauts
 
-`zone "localhost" {
+```
+zone "localhost" {
         type master;
         file "/etc/bind/db.local";
 };
@@ -64,12 +69,14 @@ zone "0.in-addr.arpa" {
 zone "255.in-addr.arpa" {
         type master;
         file "/etc/bind/db.255";
-};`
+};
+```
 
 
 db.mes-b2: Fichier de la zone "mes-b2.ephec-ti.be", il fait le lien entre les adresses IP des serveurs et les sous-domaines de la zone.
 
-`$TTL    604800
+```
+$TTL    604800
 @       IN      SOA     ns.mes-b2.ephec-ti.be. admin.mes-b2.ephec-ti.be. (
                               5         ; Serial
                          604800         ; Refresh
@@ -107,7 +114,8 @@ mail            IN      A    135.125.239.192
 ; VOIP record
 _sip._udp	SRV     0       0       5060        sip 
 _sip._tcp	SRV     0       0       5060        sip
-sip		          IN      A	      135.125.239.192`
+sip		          IN      A	      135.125.239.192
+```
 # Mise en place du service
 * Dans le dossier où se trouve le Docker file:
 
