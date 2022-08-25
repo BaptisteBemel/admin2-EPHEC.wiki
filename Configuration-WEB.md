@@ -27,9 +27,9 @@ La configuration du service WEB comprend l'implémentation de deux pages web (ne
 2. La commande docker run crée un container docker à partir d'une image donnée, dans ce cas ci l'image 'nginx' et va le démarrer   
 `docker run --name nginx -p 80:80 -p 443:443 -d nginx (local)`  
 2. Ceci est la version de la commande pour le vps   
-`docker run --name nginx -p 80:80 -p 443:443 -d baptistebemel/projet-admin2:nginx (vps)`   
+`docker run --name nginxeliott -p 80:80 -p 443:443 -d baptistebemel/projet-admin2:nginxeliott (vps)`   
 3. Permet de créer un tag qui sera push et accessible par tous les membres du groupe sur Docker Hub  
-`docker tag nginx baptistebemel/projet-admin2:nginx`  
+`docker tag nginx baptistebemel/projet-admin2:nginxeliott`  
 
 4. Ensuite on va exécuter le container souhaité et cela va permettre de rentrer dans le container
 `sudo docker exec -ti nginx bash`` 
@@ -53,7 +53,7 @@ On peut également utiliser la commande : `sudo docker inspect [nom du container
 `sudo docker exec -ti mysqlb2bMES bash`  
 
 4. Lorsque cela est terminé, on va créer une base de données et y insérer les données souhaitées :    
-`ALTER USER 'root'@'localhost' IDENTIFIED BY 'mysqlb2bMES'; ` : Cette commande va modifier le mot de passe pour l'utilisateur root.   
+`ALTER USER 'root'@'localhost' IDENTIFIED BY 'eliott'; ` : Cette commande va modifier le mot de passe pour l'utilisateur root.   
 `CREATE DATABASE b2b CHARACTER SET 'utf8';` : Cette instruction va crée une base de données appelée b2b.   
 
 5. `SHOW DATABASES;`  
