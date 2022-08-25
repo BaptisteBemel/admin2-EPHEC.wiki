@@ -6,7 +6,7 @@
 # Service WEB
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-WEB)
 * [Configuration](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Configuration-WEB)
-* Documentation
+* [Documentation](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Documentation-WEB)
 * Sécurité
 # Services internes
 * [Analyse](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-Services-Internes)
