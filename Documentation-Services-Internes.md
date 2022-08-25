@@ -1,5 +1,5 @@
 ### Introduction 
-Suite à l'analyse concernant les services internes, l'implémentation d'un `résolveur DNS` (-récursif est un serveur DNS qui répond à la requête et recherche le serveur de noms faisant autorité ou un cache de DNS contenant le résultat de la requête), un `SOA` (Lors d'un transfert de zone DNS, nous envoyions des enregistrements DNS d'un serveur principal vers une version secondaire. Nous enverrons d'abord l'enregistrement DNS SOA), de `postes utilisateurs` et un `samba serveur`.  
+Suite à l'analyse concernant les services internes, l'implémentation d'un `résolveur DNS` (-récursif est un serveur DNS qui répond à la requête et recherche le serveur de noms faisant autorité ou un cache de DNS contenant le résultat de la requête), un `SOA interne` (Lors d'un transfert de zone DNS, nous envoyions des enregistrements DNS d'un serveur principal vers une version secondaire. Nous enverrons d'abord l'enregistrement DNS SOA), de `postes utilisateurs` et un `samba serveur`.  
 
 Plus d'informations sur l'analyse des services internes : [ici](https://github.com/BaptisteBemel/admin2-EPHEC/wiki/Analyse-Services-Internes).  
 
