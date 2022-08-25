@@ -26,7 +26,7 @@ named.conf.local: Localise le fichier de zone pour la zone "intra.mes-b2.ephec-t
 named.conf.options: Configure les options du serveur. Ici, le SOA interne n'autorise les requêtes que en provenance du réseau interne.
 
 `options {
-        directory "/var/cache/bind";
+    directory "/var/cache/bind";
     listen-on-v6{any; };
     listen-on {any; };
 
