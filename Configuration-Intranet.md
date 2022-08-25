@@ -269,6 +269,30 @@ Chaque groupe a une configuration additionnelle spécifique.
 
 Après avoir modifié smb.conf, il faut exécuter la commande: `testparm` pour vérifier la configuration.
 
+# Postes utilisateurs
+Les postes utilisateurs se crée avec un Dockerfile comme suit:
+````
+FROM ubuntu:latest
+
+RUN apt update -y && apt upgrade -y
+RUN apt-get install -y mutt dnsutils lynx iputils-ping net-tools nano smbclient cifs-utils
+
+RUN mkdir -p /mnt/sambaFolder/commerciaux
+RUN mkdir -p /mnt/sambaFolder/commun
+````
+
+Les différents outils nécessaires à l'employé sont installés à savoir: 
+* mutt: Le client mail
+* Les outils dns et de réseaux 
+* lynx: le navigateur
+
+Les répertoires correspondant aux répertoires du serveur de fichiers sont installés et sont télécharger grâce à cifs et les identifiants de l'utilisateur. Pour ce faire, exécutez ces commandes:
+````
+mount -t cifs //samba/home -o username=commerciauxUser1,password=commerciauxPassword /home/usr
+mount -t cifs //samba/commerciaux -o username=commerciauxUser1,password=commerciauxPassword /mnt/sambaFolder/commerciaux
+mount -t cifs //samba/commun /mnt/sambaFolder/commun
+````
+
 # Installation avec docker-compose
 Pour ce service, nous avons utilisé docker-compose afin de configurer tous les serveurs du services internes d'une traite. De plus, docker-compose permet la configuration de réseau, ce qui est nécessaire pour l'adressage réseau des adresses IP privées du réseau interne.
 
