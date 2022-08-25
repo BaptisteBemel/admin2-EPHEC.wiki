@@ -13,19 +13,24 @@
 
 named.conf: Reprends tous les fichiers de configuration
 
-`include "/etc/bind/named.conf.options";
-include "/etc/bind/named.conf.local";`
+```
+include "/etc/bind/named.conf.options";
+include "/etc/bind/named.conf.local";
+```
 
 named.conf.local: Localise le fichier de zone pour la zone "intra.mes-b2.ephec-ti.be"
 
-`zone "intra.mes-b2.ephec-ti.be" {
+```
+zone "intra.mes-b2.ephec-ti.be" {
     type master;
     file "/etc/bind/zones/db.intra";
-};`
+};
+```
 
 named.conf.options: Configure les options du serveur. Ici, le SOA interne n'autorise les requêtes que en provenance du réseau interne.
 
-`options {
+```
+options {
     directory "/var/cache/bind";
     listen-on-v6{any; };
     listen-on {any; };
@@ -41,12 +46,14 @@ named.conf.options: Configure les options du serveur. Ici, le SOA interne n'auto
        192.168.1.150/27;
    };
    allow-transfer {none;};
-};`
+};
+```
 
 
 db.intra: Fichier de la zone "intra.mes-b2.ephec-ti.be", il fait le lien entre les adresses IP privés et les sous-domaines de la zone.
 
-`$ORIGIN intra.mes-b2ephec-ti.be
+```
+$ORIGIN intra.mes-b2ephec-ti.be
 $TTL    604800
 @       IN      SOA     ns.intra.mes-b2.ephec-ti.be. admin.mes-b2.ephec.be. (
                               1         ; Serial
@@ -62,7 +69,8 @@ intra.mes-b2.ephec-ti.be.       IN      NS      ns.intra.mes-b2.ephec-ti.be.
 ; A records for name servers
 ns          IN      A       192.168.0.2
 resolveur    IN      A       192.168.0.3
-samba       IN      A       192.168.0.4`
+samba       IN      A       192.168.0.4
+```
 
 # Résolveur
 * Installation sur le serveur: A partir d'ubuntu
@@ -77,12 +85,15 @@ samba       IN      A       192.168.0.4`
 
 named.conf: Reprends tous les fichiers de configuration
 
-`include "/etc/bind/named.conf.options";
-include "/etc/bind/named.conf.local";`
+```
+include "/etc/bind/named.conf.options";
+include "/etc/bind/named.conf.local";
+```
 
 named.conf.local: Redirige les requêtes vers le SOA interne ou externe en fonction du nom de domaine demandé.
 
-`zone "intra.mes-b2.ephec-ti.be" {
+```
+zone "intra.mes-b2.ephec-ti.be" {
     type forward;
     forwarders {51.68.190.133;};
     forward only;
@@ -92,11 +103,13 @@ zone "mes-b2.ephec-ti.be" {
     type forward;
     forwarders {135.125.239.192;};
     forward only;
-};`
+};
+```
 
 named.conf.options: Configure les options du serveur. Le résolveur permet l'accès à internet via la redirection.
 
-`options {
+```
+options {
         directory "/var/cache/bind";
         listen-on-v6{any; };
     listen-on {any; };
@@ -116,7 +129,8 @@ named.conf.options: Configure les options du serveur. Le résolveur permet l'acc
        8.8.8.8;
    }
    allow-transfer {none;};
-};`
+};
+```
 # Serveur de fichiers Samba
 * Installation sur le serveur
 
@@ -192,17 +206,19 @@ Configuration globale:
 
 Cette configuration est attribué à tous les groupes.
 
-`[global]
+```
+[global]
    server string= SambaServer
    workgroup = Woodytoys
    hosts allow = 192.168.1.0/24
    log file = /var/log/samba/log.%m
    server role = standalone server
-   usershare allow guests = yes`
+   usershare allow guests = yes
+```
 
 Chaque groupe a une configuration additionnelle spécifique.
 
-`[home]
+```[home]
     path = /home/usr
     guest ok = no
     create mask = 0664
@@ -248,7 +264,8 @@ Chaque groupe a une configuration additionnelle spécifique.
     force create mask = 0644
     directory mask = 0777
     force directory mode = 0777
-    writeable = yes`
+    writeable = yes
+```
 
 # Installation avec docker-compose
 Pour ce service, nous avons utilisé docker-compose afin de configurer tous les serveurs du services internes d'une traite. De plus, docker-compose permet la configuration de réseau, ce qui est nécessaire pour l'adressage réseau des adresses IP privées du réseau interne.
