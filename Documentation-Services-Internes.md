@@ -105,8 +105,8 @@ services:
     force directory mode = 0777
     writeable = yes
 
-[commericaux]
-    path = /commericaux
+[commerciaux]
+    path = /commerciaux
     guest ok = no
     force group = commericaux
     create mask = 0664
@@ -148,5 +148,16 @@ Un résolveur récursif est un serveur DNS qui répond à la requête et recherc
 * **`SOA Interne `** : [**fichier source**](https://github.com/BaptisteBemel/admin2-EPHEC/tree/main/services_internes/SOA%20Interne).   
 Le SOA (Start Of Authority) interne est un serveur qui fait autorité sur la zone. Il s’agit d’un serveur contenant la correspondance entre adresses IP et noms de domaine pour la zone correspondante. Il ne renverra donc sur aucun serveur s’il reçoit une requête, contrairement au résolveur DNS.
 Les fichiers de configurations sont similaires à ceux du service dns / BIND9, nous retrouvons un named.conf, un named.conf.local, named.conf.default-zones et named.conf.options.
-Le code source de la zone db.intra se trouve [**ici**](https://github.com/BaptisteBemel/admin2-EPHEC/blob/main/services_internes/SOA%20Interne/zones/db.intra).
+Le code source de la zone `db.intra` se trouve [**ici**](https://github.com/BaptisteBemel/admin2-EPHEC/blob/main/services_internes/SOA%20Interne/zones/db.intra).
 
+## Maintenance
+
+### Modification du service DNS 
+
+### Mise à jour
+
+## Troubleshooting
+
+## Erreurs fréquentes
+
+## Sources
